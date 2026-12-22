@@ -9,6 +9,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 - **Blurry team portraits on high-density screens**: the portraits of Christine, Arnaud and Romain were stored at display size (500 px square, 533 px portrait), so the Image CDN never offered a sharper variant and re-encoded an already compressed file. They are re-exported from the cabinet's originals (RM-24) at up to 2x, same framing, and `cdnImage()` now offers a high-density variant as large as the source allows (e.g. 1.46x) instead of only an exact 2x, capped by the source height when cropping. Home cards and team portraits now ask the CDN for their real display size (250 px and 352 px instead of 500 px), so sharper portraits do not cost more bytes. Images served by the CDN are encoded at quality 85 instead of its default 75, which smoothed faces (about +8 KB per Retina portrait); SVG illustrations are not affected. Stephanie's portraits stay as they are until a higher-resolution original is available.
 
+## [2026-12-22]
+
+### Changed
+- **Brevo domain authentication (Netlify DNS)** — Published the verification TXT and both DKIM CNAMEs for `rizzo-michiels.be`. Added Brevo aggregate reporting to the existing DMARC record, keeping `p=none` and the Microsoft 365 SPF record unchanged. All four authoritative servers returned the expected records. Final confirmation in Brevo is pending.
+
 ## [2026-10-14]
 
 Production release (`release: 2026-10-14`, `7ad14f2e`): the October 2026 work (cabinet requests RM-1 to RM-12 and RM-17 to RM-27, Dutch locale, four-member team, staging workflow, Image CDN). Entries from « SVG sprite system » down were already live before this release but had never been versioned.

@@ -110,6 +110,8 @@ Deployed on Netlify via automatic Git push to `main`. Build command: `astro chec
 
 **DNS:** Both `rizzo-michiels.be` (primary) and `crizzo-avocate.be` (alias) are on Netlify DNS, enabling automatic CDN-level alias redirects.
 
+**Email DNS.** Netlify DNS also holds the Brevo verification TXT at the apex and the DKIM CNAMEs at `brevo1._domainkey` and `brevo2._domainkey` for `rizzo-michiels.be`. Keep the Microsoft 365 SPF record separate from the verification TXT. Update the single `_dmarc` TXT in place to preserve aggregate reporting. After DNS changes, verify the records and confirm domain authentication in Brevo.
+
 Redirects and cache headers are configured in `netlify.toml`. The CMS branch target is set on line 3 of `public/admin/config.yml` — it should point to `main` in production.
 
 ---
