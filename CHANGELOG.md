@@ -14,7 +14,7 @@ Production release (`release: 2026-12-22`): Astro 7 and security updates.
 - **No critical or high npm vulnerability left**: Astro 7.5.3, Vite 8 and Sharp 0.35.6 fix the critical [AVIF advisory](https://github.com/advisories/GHSA-26w7-cxv4-gfx2). Unused integrations (Netlify SSR adapter, Tailwind integration, `astro-imagetools`, `astro-icon`, `astro-robots-txt`) are removed with their vulnerable dependencies. Nine moderate alerts remain, in build tools only.
 
 ### Changed
-- **Brevo domain authentication (Netlify DNS)** — Published the verification TXT and both DKIM CNAMEs for `rizzo-michiels.be`. Added Brevo aggregate reporting to the existing DMARC record, keeping `p=none` and the Microsoft 365 SPF record unchanged. All four authoritative servers returned the expected records. Final confirmation in Brevo is pending.
+- **Brevo domain authentication (Netlify DNS)** — Published the verification TXT and both DKIM CNAMEs for `rizzo-michiels.be`. Added Brevo aggregate reporting to the existing DMARC record, keeping `p=none` and the Microsoft 365 SPF record unchanged. All four authoritative servers returned the expected records. The cabinet confirmed the domain authentication in Brevo on 2026-12-22.
 - **Node 22.23.4 or later** is required; `.nvmrc` and Netlify use 22.23.5 (run `nvm use`).
 - **Schemas** now live in `src/content.config.ts`. Content files and the CMS are unchanged.
 - **Same rendering as before**: `compressHTML: true` keeps the spaces between inline elements, and the middleware keeps the `/` → `/fr/` fallback page.
