@@ -97,7 +97,7 @@ test.describe('Footer SERVICES — scroll ancre après View Transitions', () => 
       await servicesLink.click();
 
       // La page home doit avoir chargé
-      await expect(page).toHaveURL(new RegExp(`/${lang}(#expertise|/?$)`));
+      await expect(page).toHaveURL(new RegExp(`/${lang}/?(#expertise)?$`));
 
       // La section expertise doit être dans le viewport après le scroll
       const expertiseSection = page.locator('#expertise');
