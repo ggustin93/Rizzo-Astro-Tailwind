@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+- **DNS health check**: `scripts/run-dns-tests.sh` now requires the cabinet's e-mail records (Microsoft 365 and Brevo) and fails if one is missing or duplicated. It used to advise removing them.
+
 ## [2026-12-22]
 
 Production release (`release: 2026-12-22`): Astro 7 and security updates.

@@ -7,7 +7,8 @@
 # rizzo-michiels.be (primary) and crizzo-avocate.be (alias).
 #
 # Checks: DNS propagation, DNSSEC, SSL, redirect chains, GSC readiness,
-#         Google site verification, site availability, SEO signals.
+#         Google site verification, email records (Microsoft 365, Brevo),
+#         site availability, SEO signals.
 #
 # Usage:
 #   ./scripts/run-dns-tests.sh          # Full health check
@@ -181,26 +182,50 @@ else
   echo -e "       ${RED}Value: ${GOOGLE_VERIFICATION}${RST}"
 fi
 
-# Email records (informational — should NOT be present after migration)
+# Email records. Required: removing one breaks the cabinet's mail (info@, Microsoft 365)
+# or its newsletters (Brevo).
+expect_cname() {
+  local label="$1" name="$2.${PRIMARY_DOMAIN}" expected="$3" actual
+  actual=$(dig "$name" CNAME +short 2>/dev/null)
+  if [[ "$actual" == *"$expected" ]]; then
+    ok "$label: $actual"
+  else
+    fail "$label: ${name} should point to *${expected} (found: ${actual:-nothing})"
+  fi
+}
+
 MX_RECORD=$(dig "$PRIMARY_DOMAIN" MX +short 2>/dev/null)
-if [[ -n "$MX_RECORD" ]]; then
-  warn "MX record still present: $MX_RECORD (remove if no email needed)"
+if [[ "$MX_RECORD" == *".mail.protection.outlook.com." && "$MX_RECORD" != *$'\n'* ]]; then
+  ok "MX on Microsoft 365: $MX_RECORD"
 else
-  ok "No MX record (expected — no email on this domain)"
+  fail "MX should be the single Microsoft 365 record (found: ${MX_RECORD:-nothing})"
 fi
 
-SPF_RECORD=$(echo "$TXT_RECORDS" | grep "spf" || true)
-if [[ -n "$SPF_RECORD" ]]; then
-  warn "SPF record still present: $SPF_RECORD (remove if no email needed)"
+# Two SPF records invalidate each other, so there must be exactly one.
+SPF_RECORD=$(echo "$TXT_RECORDS" | grep "v=spf1" || true)
+if [[ "$SPF_RECORD" == *"include:spf.protection.outlook.com"* && "$SPF_RECORD" != *$'\n'* ]]; then
+  ok "SPF: $SPF_RECORD"
 else
-  ok "No SPF record (expected — no email on this domain)"
+  fail "SPF should be one record including spf.protection.outlook.com (found: ${SPF_RECORD:-nothing})"
 fi
 
 DMARC_RECORD=$(dig "_dmarc.${PRIMARY_DOMAIN}" TXT +short 2>/dev/null)
-if [[ -n "$DMARC_RECORD" ]]; then
-  warn "DMARC record still present: $DMARC_RECORD (remove if no email needed)"
+if [[ "$DMARC_RECORD" == *"v=DMARC1"* && "$DMARC_RECORD" == *"rua@dmarc.brevo.com"* && "$DMARC_RECORD" != *$'\n'* ]]; then
+  ok "DMARC: $DMARC_RECORD"
 else
-  ok "No DMARC record (expected — no email on this domain)"
+  fail "DMARC should be one record reporting to rua@dmarc.brevo.com (found: ${DMARC_RECORD:-nothing})"
+fi
+
+expect_cname "Outlook autodiscover" "autodiscover" "autodiscover.outlook.com."
+expect_cname "Microsoft 365 DKIM 1" "selector1._domainkey" ".dkim.mail.microsoft."
+expect_cname "Microsoft 365 DKIM 2" "selector2._domainkey" ".dkim.mail.microsoft."
+expect_cname "Brevo DKIM 1" "brevo1._domainkey" ".dkim.brevo.com."
+expect_cname "Brevo DKIM 2" "brevo2._domainkey" ".dkim.brevo.com."
+
+if echo "$TXT_RECORDS" | grep -q "brevo-code:"; then
+  ok "Brevo verification TXT present"
+else
+  fail "Brevo verification TXT missing — copy it from the cabinet's Brevo account"
 fi
 
 # ==============================================================================
