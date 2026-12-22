@@ -11,7 +11,7 @@ type SupportedLanguage = typeof supportedLanguages[number];
 
 export interface Props {
   blogEntries: Array<{
-    slug: string;
+    id: string;
     data: {
       thumbnail: string;
       title: string;
@@ -32,7 +32,7 @@ export async function getStaticPaths() {
   
   const allBlogEntries = await getCollection('blog');
   return supportedLanguages.map(lang => {
-    const blogEntries = allBlogEntries.filter(entry => entry.slug.startsWith(`${lang}/`));
+    const blogEntries = allBlogEntries.filter(entry => entry.id.startsWith(`${lang}/`));
     return {
       params: { lang },
       props: { 
@@ -86,7 +86,7 @@ const categories = [...new Set(blogEntries.flatMap(entry => entry.data.categorie
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="articles-grid">
       {blogEntries.length > 0 ? (
         blogEntries.map((entry) => {
-          const slug = entry.slug.split('/').slice(1).join('/');
+          const slug = entry.id.split('/').slice(1).join('/');
           return (
             <div class="article-card" data-categories={entry.data.categories.join(',')}>
               <ArticleCard 

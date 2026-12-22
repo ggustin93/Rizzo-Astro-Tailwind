@@ -1,6 +1,6 @@
 ---
 import { getEntry } from 'astro:content';
-import { ViewTransitions } from "astro:transitions";
+import { ClientRouter } from "astro:transitions";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import SvgSprite from "../components/SvgSprite.astro";
@@ -73,7 +73,7 @@ const pathname = Astro.url.pathname;
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <ViewTransitions />
+    <ClientRouter />
     <title>{finalTitle}</title>
     <meta name="description" content={finalDescription}>
     <link rel="canonical" href={finalCanonical}>
@@ -235,7 +235,7 @@ const pathname = Astro.url.pathname;
       // Run immediately on initial page load (for direct navigation via email link)
       checkAndRedirectToken();
       
-      // Also run after Astro ViewTransitions navigation (for client-side routing)
+      // Also run after Astro ClientRouter navigation (for client-side routing)
       document.addEventListener('astro:page-load', checkAndRedirectToken);
     </script>
     <script is:inline>

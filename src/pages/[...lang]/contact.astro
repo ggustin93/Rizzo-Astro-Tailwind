@@ -1,5 +1,5 @@
 ---
-import { getEntry, getDataEntryById } from 'astro:content';
+import { getEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 import CTA from '../../components/CTA.astro';
@@ -12,7 +12,7 @@ export async function getStaticPaths() {
 }
 
 const { lang } = Astro.params;
-const contactEntry = await getDataEntryById('contact', 'contact');
+const contactEntry = await getEntry('contact', 'contact');
 if (!contactEntry) {
   throw new Error("Contact entry not found! Make sure you have a `contact.yml` file in `src/content/contact`.");
 }

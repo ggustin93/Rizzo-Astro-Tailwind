@@ -1,5 +1,5 @@
 ---
-import { getEntry, getDataEntryById } from 'astro:content';
+import { getEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { LOCALES } from '../../config/locales';
 import CTA from '../../components/CTA.astro';
@@ -38,7 +38,7 @@ const { currentLang } = Astro.props;
 import { getUiTranslations } from '../../utils/ui-translations';
 const uiTranslations = await getUiTranslations(currentLang);
 
-const homeEntry = await getDataEntryById('home', 'home');
+const homeEntry = await getEntry('home', 'home');
 if (!homeEntry) {
   throw new Error("Home entry not found! Make sure you have a `home.yml` file in `src/content/home`.");
 }
@@ -195,7 +195,7 @@ export const prerender = true;
               <ArticleCard 
                 article={article}
                 lang={currentLang}
-                url={`/${currentLang}/blog/${article.slug.split('/')[1] || ''}`}
+                url={`/${currentLang}/blog/${article.id.split('/')[1] || ''}`}
                 uiTranslations={uiTranslations}
               />
             ))}

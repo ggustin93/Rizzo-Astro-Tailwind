@@ -1,6 +1,6 @@
 import { getEntry } from 'astro:content';
 import type { Locale } from '../config/locales';
-import type { UiTranslations } from '../content/config';
+import type { UiTranslations } from '../content.config';
 
 /**
  * Every string the interface renders, for one locale.

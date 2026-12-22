@@ -73,6 +73,13 @@ test.describe('Footer — lien SERVICES', () => {
   });
 });
 
+// Astro 7 supprime par défaut les espaces entre éléments (voir compressHTML dans astro.config.mjs).
+test('les liens légaux du footer restent séparés par des espaces', async ({ page }) => {
+  await page.goto('/fr/');
+  const legal = page.locator('footer a[href*="/legal/"]').first().locator('..');
+  expect(await legal.evaluate((el) => (el.parentElement as HTMLElement).innerText)).toMatch(/\S \| \S/);
+});
+
 // ─── Scroll vers #expertise après navigation entre pages ─────────────────────
 
 test.describe('Footer SERVICES — scroll ancre après View Transitions', () => {
@@ -90,7 +97,7 @@ test.describe('Footer SERVICES — scroll ancre après View Transitions', () => 
       await servicesLink.click();
 
       // La page home doit avoir chargé
-      await expect(page).toHaveURL(new RegExp(`/${lang}(#expertise|/?$)`));
+      await expect(page).toHaveURL(new RegExp(`/${lang}/?(#expertise)?$`));
 
       // La section expertise doit être dans le viewport après le scroll
       const expertiseSection = page.locator('#expertise');

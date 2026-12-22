@@ -1,5 +1,7 @@
-import { defineCollection, z } from 'astro:content';
-import { LOCALES, type Locale } from '../config/locales';
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+import { LOCALES, type Locale } from './config/locales';
 
 /**
  * Wraps a schema in one required entry per shipped locale.
@@ -8,7 +10,7 @@ import { LOCALES, type Locale } from '../config/locales';
  * `nl: Required` until the YAML is translated, instead of falling back to
  * French at runtime (issue #15).
  */
-const perLocale = <T extends z.ZodTypeAny>(schema: T) =>
+const perLocale = <T extends z.ZodType>(schema: T) =>
   z.object(Object.fromEntries(LOCALES.map((locale) => [locale, schema])) as Record<Locale, T>);
 
 /**
@@ -18,6 +20,7 @@ const perLocale = <T extends z.ZodTypeAny>(schema: T) =>
 const localeContent = z.record(z.string(), z.any());
 
 const blog = defineCollection({
+  loader: glob({ base: './src/content/blog', pattern: '**/*.md' }),
   schema: z.object({
     title: z.string(),
     date: z.any(),
@@ -31,9 +34,11 @@ const blog = defineCollection({
   }),
 });
 
+const yamlLoader = (name: string) => glob({ base: `./src/content/${name}`, pattern: '**/*.yml' });
+
 // Collection Configuration
 const configCollection = defineCollection({
-  type: 'data',
+  loader: yamlLoader('config'),
   schema: z.object({
     seo: z.object({
       siteUrl: z.string().url(),
@@ -65,13 +70,13 @@ const configCollection = defineCollection({
   }).superRefine((data, ctx) => {
     for (const key of ['id', 'slug']) {
       if (new Set(data.team.map(member => member[key])).size !== data.team.length)
-        ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['team'], message: `Duplicate team ${key}` });
+        ctx.addIssue({ code: 'custom', path: ['team'], message: `Duplicate team ${key}` });
     }
     if (new Set(data.lawyers.map(contact => contact.id)).size !== data.lawyers.length)
-      ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['lawyers'], message: 'Duplicate contact member' });
+      ctx.addIssue({ code: 'custom', path: ['lawyers'], message: 'Duplicate contact member' });
     for (const contact of data.lawyers) {
       if (!data.team.some(member => member.id === contact.id))
-        ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['lawyers'], message: `Unknown member: ${contact.id}` });
+        ctx.addIssue({ code: 'custom', path: ['lawyers'], message: `Unknown member: ${contact.id}` });
     }
   }).transform(data => ({
     ...data,
@@ -131,7 +136,7 @@ const navigationSchema = z.object({
 });
 
 const navigationCollection = defineCollection({
-  type: 'data',
+  loader: yamlLoader('navigation'),
   schema: perLocale(navigationSchema)
 });
 
@@ -181,7 +186,7 @@ const uiTranslationsSchema = z.object({
 export type UiTranslations = z.infer<typeof uiTranslationsSchema>;
 
 const uiTranslationsCollection = defineCollection({
-  type: 'data',
+  loader: yamlLoader('ui-translations'),
   schema: perLocale(uiTranslationsSchema)
 });
 
@@ -194,7 +199,7 @@ const profileSeoSchema = z.object({
 
 // Localized editorial content references the shared team by stable ID.
 const profileCollection = defineCollection({
-  type: 'data',
+  loader: yamlLoader('profile'),
   schema: perLocale(z.object({
     seo: profileSeoSchema.optional(),
     lawyers: z.array(z.object({
@@ -237,7 +242,7 @@ const homeService = z.object({
   destination: editorialDestination,
 });
 const homeCollection = defineCollection({
-  type: 'data',
+  loader: yamlLoader('home'),
   schema: perLocale(z.object({
     seo: z.object({
       title: z.string(),
@@ -282,15 +287,15 @@ const homeCollection = defineCollection({
 // Page content whose shape is free-form but whose locales are not: every one of
 // these is read as `data[lang] || data.fr`, so an untranslated locale would
 // publish French body copy under a `lang`/`hreflang` that claims otherwise.
-const dataCollection = defineCollection({
-  type: 'data',
+const dataCollection = (name: string) => defineCollection({
+  loader: yamlLoader(name),
   schema: perLocale(localeContent)
 });
 
 // Belgian services share one editorial model; EU retains its existing two audiences.
 const requiredEditorialText = (label) => z.string().regex(/\S/, `${label} : texte obligatoire`);
-const belgianServicesCollection = defineCollection({
-  type: 'data',
+const belgianServicesCollection = (name: string) => defineCollection({
+  loader: yamlLoader(name),
   schema: perLocale(z.object({
     title: requiredEditorialText('Titre'),
     description: z.string().optional(),
@@ -324,10 +329,10 @@ export const collections = {
   // Add all other data collections here
   'home': homeCollection,
   'profile': profileCollection,
-  'contact': dataCollection,
-  'honoraires': dataCollection,
-  'employeurs': belgianServicesCollection,
-  'travailleurs': belgianServicesCollection,
-  'europeennes': dataCollection,
-  'legal': dataCollection,
+  'contact': dataCollection('contact'),
+  'honoraires': dataCollection('honoraires'),
+  'employeurs': belgianServicesCollection('employeurs'),
+  'travailleurs': belgianServicesCollection('travailleurs'),
+  'europeennes': dataCollection('europeennes'),
+  'legal': dataCollection('legal'),
 };

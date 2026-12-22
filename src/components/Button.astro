@@ -40,7 +40,7 @@ const variantStyles = {
 const styles = `${baseStyles} ${variantStyles[variant]} ${className}`;
 
 // Handle data attributes
-const dataAttributes = Object.entries(dataAttr).reduce((acc, [key, value]) => {
+const dataAttributes = Object.entries(dataAttr as Record<string, string>).reduce((acc, [key, value]) => {
   acc[`data-${key}`] = value;
   return acc;
 }, {} as Record<string, string>);

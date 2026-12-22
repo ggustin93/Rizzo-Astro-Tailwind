@@ -13,7 +13,7 @@ interface Props {
       date: Date;
       readTime: number;
     };
-    slug: string;
+    id: string;
   };
   lang: Locale;
   url?: string;
@@ -42,7 +42,7 @@ function formatDate(date: Date, lang: string): string {
   }).format(date);
 }
 
-const articleUrl = url || `/${lang}/blog/${article.slug.split('/').pop()}`;
+const articleUrl = url || `/${lang}/blog/${article.id.split('/').pop()}`;
 ---
 
 <article class="hover:bg-travailleur bg-light-blue bg-opacity-50 overflow-hidden transition-all duration-300 hover:shadow-md w-full max-w-sm mx-auto group">
