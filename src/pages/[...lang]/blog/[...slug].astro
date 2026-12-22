@@ -1,5 +1,5 @@
 ---
-import { getCollection, getEntry } from 'astro:content';
+import { getCollection, getEntry, render } from 'astro:content';
 import { Image } from 'astro:assets';
 import { cdnImage, isExternalImage } from '../../../utils/imageHelpers.js';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
@@ -18,7 +18,7 @@ export async function getStaticPaths() {
   const blogEntries = await getCollection('blog');
 
   return blogEntries.map(entry => {
-    const [lang, ...slugParts] = entry.slug.split('/') as [Locale, ...string[]];
+    const [lang, ...slugParts] = entry.id.split('/') as [Locale, ...string[]];
     return {
       params: { lang, slug: slugParts.join('/') },
       props: { entry, lang },
@@ -27,7 +27,7 @@ export async function getStaticPaths() {
 }
 
 const { entry, lang } = Astro.props;
-const { Content } = await entry.render();
+const { Content } = await render(entry);
 
 const t = (await getUiTranslations(lang)).blog;
 

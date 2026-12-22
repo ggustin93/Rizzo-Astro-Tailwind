@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getDataEntryById, getEntry } from 'astro:content';
+import { getEntry } from 'astro:content';
 import { FileText, Briefcase, User, Shield, HelpCircle, YouTube, Users as UsersIcon, Calendar, Clock, Check, DollarSign, Award, ChevronDown } from 'astro-feather-icons2';
 import { localePaths } from '../../config/locales';
 import { Marked } from 'marked';
@@ -14,7 +14,7 @@ export async function getStaticPaths() {
 }
 
 const { lang } = Astro.params;
-const honoraires = await getDataEntryById('honoraires', 'honoraires');
+const honoraires = await getEntry('honoraires', 'honoraires');
 if (!honoraires) {
   throw new Error("Honoraires entry not found! Make sure you have a `honoraires.yml` file in `src/content/honoraires`.");
 }

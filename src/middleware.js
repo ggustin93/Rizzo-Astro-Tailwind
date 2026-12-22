@@ -11,7 +11,8 @@ export function onRequest({ request }, next) {
 
   // Si on est à la racine exacte, rediriger vers la langue par défaut
   if (url.pathname === '/' || url.pathname === '') {
-    return new Response('', {
+    // null, not '': Astro 7 writes an empty body as is instead of its redirect page.
+    return new Response(null, {
       status: 302,
       headers: {
         'Location': DEFAULT_HOME,

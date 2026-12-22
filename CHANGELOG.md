@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Security
+- **No critical or high npm vulnerability left**: Astro 7.5.3, Vite 8 and Sharp 0.35.6 fix the critical [AVIF advisory](https://github.com/advisories/GHSA-26w7-cxv4-gfx2). Unused integrations (Netlify SSR adapter, Tailwind integration, `astro-imagetools`, `astro-icon`, `astro-robots-txt`) are removed with their vulnerable dependencies. Nine moderate alerts remain, in build tools only.
+
+### Changed
+- **Node 22.23.4 or later** is required; `.nvmrc` and Netlify use 22.23.5 (run `nvm use`).
+- **Schemas** now live in `src/content.config.ts`. Content files and the CMS are unchanged.
+- **Same rendering as before**: `compressHTML: true` keeps the spaces between inline elements, and the middleware keeps the `/` → `/fr/` fallback page.
+- **`@astrojs/language-server` held at 2.16.16** (npm override), because 2.17.3 to 2.17.5 crash `astro check`. Remove it once a later version passes `npm run build`.
+
 ### Fixed
 - **Blurry team portraits on high-density screens**: the portraits of Christine, Arnaud and Romain were stored at display size (500 px square, 533 px portrait), so the Image CDN never offered a sharper variant and re-encoded an already compressed file. They are re-exported from the cabinet's originals (RM-24) at up to 2x, same framing, and `cdnImage()` now offers a high-density variant as large as the source allows (e.g. 1.46x) instead of only an exact 2x, capped by the source height when cropping. Home cards and team portraits now ask the CDN for their real display size (250 px and 352 px instead of 500 px), so sharper portraits do not cost more bytes. Images served by the CDN are encoded at quality 85 instead of its default 75, which smoothed faces (about +8 KB per Retina portrait); SVG illustrations are not affected. Stephanie's portraits stay as they are until a higher-resolution original is available.
 

@@ -1,6 +1,6 @@
 # Every string the interface renders, keyed by locale.
 #
-# The schema in src/content/config.ts is built from LOCALES, so adding a
+# The schema in src/content.config.ts is built from LOCALES, so adding a
 # language to src/config/locales.ts without adding its block here fails the
 # build instead of silently serving French (issue #15).
 

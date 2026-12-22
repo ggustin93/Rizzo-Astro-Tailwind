@@ -1,11 +1,11 @@
 ---
-import { getDataEntryById } from 'astro:content';
+import { getEntry } from 'astro:content';
 import BelgianServices from '../../../components/BelgianServices.astro';
 import { localePaths } from '../../../config/locales';
 export const prerender = true;
 export const getStaticPaths = localePaths;
 const { lang } = Astro.params;
-const entry = await getDataEntryById('travailleurs', 'travailleurs');
+const entry = await getEntry('travailleurs', 'travailleurs');
 if (!entry) throw new Error('Missing travailleurs content');
 const content = entry.data[lang] || entry.data.fr;
 ---

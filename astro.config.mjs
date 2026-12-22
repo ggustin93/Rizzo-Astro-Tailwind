@@ -1,6 +1,4 @@
 import { defineConfig } from "astro/config";
-import netlify from "@astrojs/netlify";
-// import robotsTxt from 'astro-robots-txt';
 import sitemap from '@astrojs/sitemap';
 import { LOCALE_PATTERN } from './src/config/locales';
 
@@ -43,11 +41,11 @@ const outputMode = 'static';
 const siteUrl = 'https://rizzo-michiels.be';
 
 export default defineConfig({
-  // The adapter is only needed for SSR (server) mode
-  // adapter: netlify(),
   site: siteUrl,
   publicDir: './public',
   output: outputMode,
+  // Astro 7 defaults to JSX rules, which drop the spaces between inline elements.
+  compressHTML: true,
   /* assets: {
     mount: {
       './src/assets': '/assets'
@@ -69,10 +67,6 @@ export default defineConfig({
     enabled: false
   },
   integrations: [
-    /* robotsTxt({
-      host: siteUrl,
-      sitemap: true,
-    }), */
     sitemap({
       filter: sitemapFilter,
       // Optional: If you use i18n domains or different base paths per language,
@@ -89,6 +83,16 @@ export default defineConfig({
     }),
   ],
   vite: {
+    plugins: [{
+      // astro-feather-icons2 1.0.0 re-exports a TypeScript interface as a runtime value.
+      name: 'feather-icons-type-export',
+      enforce: 'pre',
+      transform(code, id) {
+        if (id.includes('/astro-feather-icons2/dist/') && id.endsWith('.astro')) {
+          return code.replace('export { Props } from "./Props.ts";', '');
+        }
+      },
+    }],
     css: {
       preprocessorOptions: {
         scss: {

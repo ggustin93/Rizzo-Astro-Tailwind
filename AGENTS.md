@@ -37,7 +37,7 @@ npx playwright test --ui  # Run tests with UI mode
 ## Architecture
 
 ### Core Technology Stack
-- **Astro 5.9.0**: Static site generator with View Transitions enabled
+- **Astro 7.5**: Static site generator with View Transitions enabled
 - **Tailwind CSS**: Utility-first CSS with Typography plugin and custom colors
 - **Decap CMS**: Git-based headless CMS (admin at `/admin/`)
 - **Content Collections**: Type-safe content management via Astro with Zod schemas
@@ -47,7 +47,7 @@ npx playwright test --ui  # Run tests with UI mode
 ### Content Structure
 - **Collections**: Blog articles, config, navigation, UI translations, contact, home, travailleurs, employeurs, europeennes (European Institutions), profile, honoraires
 - **Languages**: Multilingual YAML files under `src/content/`
-- **Schema Validation**: Zod schemas in `src/content/config.ts` (source of truth)
+- **Schema Validation**: Zod schemas in `src/content.config.ts` (source of truth)
 - **Centralized Config**: All global contact info in `src/content/config/site-config.yml`
 - **Team and Lawyers**: `site-config.yml` holds two lists keyed by a stable member `id`: `team` (display name, square and profile portraits, LinkedIn, order) and `lawyers` (phone, WhatsApp, e-mail, `calendarLink`). Both are edited in the CMS under « Page Équipe → Membres — nom, photos, coordonnées (commun aux quatre langues) »; translated texts live in `profile.yml`. Components iterate over these lists to display per-member information dynamically.
 - **Single Source of Truth**: Contact info must always be pulled from site-config.yml
@@ -83,7 +83,7 @@ npx playwright test --ui  # Run tests with UI mode
 1. Create page in `src/pages/[...lang]/[pagename].astro`
 2. Implement `getStaticPaths()` for language support
 3. Load translations via `getUiTranslations(currentLang)`
-4. Add content collection if needed in `src/content/config.ts`
+4. Add content collection if needed in `src/content.config.ts`
 
 ### Working with Content
 - **Contact Info**: Always use `getContactInfo()` from `src/utils/contact-info.js`

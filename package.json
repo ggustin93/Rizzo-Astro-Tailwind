@@ -3,7 +3,7 @@
   "type": "module",
   "version": "0.0.1",
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=22.23.4"
   },
   "scripts": {
     "dev": "astro dev",
@@ -15,35 +15,33 @@
     "test:ui": "playwright test --ui"
   },
   "dependencies": {
-    "@astrojs/check": "^0.5.10",
-    "@astrojs/netlify": "^6.3.4",
-    "@astrojs/sitemap": "^3.1.6",
-    "@astrojs/tailwind": "^6.0.2",
+    "@astrojs/check": "0.9.12",
+    "@astrojs/sitemap": "3.7.8",
     "@fortawesome/fontawesome-svg-core": "^6.6.0",
     "@fortawesome/free-regular-svg-icons": "^6.6.0",
     "@fortawesome/free-solid-svg-icons": "^6.6.0",
     "@fortawesome/react-fontawesome": "^0.2.2",
     "@mdi/font": "^7.4.47",
     "@tailwindcss/typography": "^0.5.14",
-    "astro": "^5.9.0",
+    "astro": "^7.5.3",
     "astro-feather-icons": "^1.0.2",
-    "astro-feather-icons2": "^1.0.0",
-    "astro-icon": "^1.1.0",
-    "astro-imagetools": "^0.2.12",
-    "astro-robots-txt": "^1.0.0",
+    "astro-feather-icons2": "1.0.0",
     "astro-social-share": "^2.0.2",
     "feather-icons": "^4.29.2",
     "marked": "^15.0.8",
     "react-icons": "^5.2.1",
-    "sharp": "^0.33.5",
+    "sharp": "^0.35.6",
     "typescript": "^5.4.4",
     "vite-plugin-remove-console": "^2.2.0"
   },
   "devDependencies": {
-    "@playwright/test": "^1.54.2",
+    "@playwright/test": "^1.66.1",
     "autoprefixer": "^10.4.20",
-    "js-yaml": "4.1.0",
+    "js-yaml": "4.3.3",
     "postcss": "^8.4.40",
     "tailwindcss": "^3.4.7"
+  },
+  "overrides": {
+    "@astrojs/language-server": "2.16.16"
   }
 }

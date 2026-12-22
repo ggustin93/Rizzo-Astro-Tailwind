@@ -1,6 +1,6 @@
 # Rizzo & Michiels — Labor Law Attorneys
 
-![Astro](https://img.shields.io/badge/Astro-5.9-BC52EE?logo=astro&logoColor=white) ![Website Carbon](https://img.shields.io/badge/Website%20Carbon-A%2B-brightgreen) ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3.4-06B6D4?logo=tailwindcss&logoColor=white)
+![Astro](https://img.shields.io/badge/Astro-7.5-BC52EE?logo=astro&logoColor=white) ![Website Carbon](https://img.shields.io/badge/Website%20Carbon-A%2B-brightgreen) ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3.4-06B6D4?logo=tailwindcss&logoColor=white)
 
 A website built for Christine Rizzo and Stephanie Michiels, labor law attorneys based in Brussels. The project was approached with care for detail: clean architecture, multilingual support, and content fully managed through flat files — no database, no unnecessary complexity.
 
@@ -70,7 +70,7 @@ Create a Markdown file at `src/content/blog/{lang}/{slug}.md` with the required 
 1. Create `src/pages/[...lang]/[pagename].astro`
 2. Implement `getStaticPaths()` for the three language codes
 3. Load translations with `getUiTranslations(currentLang)`
-4. Add a content collection in `src/content/config.ts` if the page has managed content
+4. Add a content collection in `src/content.config.ts` if the page has managed content
 
 ### Update team photos
 
